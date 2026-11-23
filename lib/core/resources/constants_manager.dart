@@ -56,3 +56,10 @@ class AppConstants {
     }
   ];
 }
+
+//////https://ecommerce.routemisr.com/api/v1/auth/signup
+abstract class RemoteConstant{
+  static const String baseURL = "https://ecommerce.routemisr.com/api/v1/";
+  static const String signUpEndPoint = "auth/signup";
+  static const String signInEndPoint = "auth/signin";
+}

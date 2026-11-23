@@ -21,7 +21,7 @@ class AppValidators {
     RegExp passwordRegex = RegExp(r'^(?=.*[a-zA-Z])(?=.*[0-9])');
     if (val == null) {
       return 'this field is required';
-    } else if (val.isEmpty) {
+    } else if (val.trim().isEmpty) {
       return 'this field is required';
     } else if (val.length < 8 || !passwordRegex.hasMatch(val)) {
       return 'strong password please';
