@@ -1,7 +1,7 @@
+import 'package:ecommerce_app/core/di/di.dart';
 import 'package:ecommerce_app/core/routes_manager/routes.dart';
 import 'package:ecommerce_app/core/utils/dialog_utils.dart';
 import 'package:ecommerce_app/core/widget/custom_elevated_button.dart';
-import 'package:ecommerce_app/features/auth/data/data_source_impl/auth_api_remote_data_source.dart';
 import 'package:ecommerce_app/features/auth/data/models/register_request.dart';
 import 'package:ecommerce_app/features/auth/data/repo_impl/auth_repo_impl.dart';
 import 'package:ecommerce_app/features/auth/domain/usecases/register_usecase.dart';
@@ -40,7 +40,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     emailController = TextEditingController();
     passwordController = TextEditingController();
 
-    viewModel = RegisterViewModel(registerUseCase: RegisterUseCase(authRepo: AuthRepoImpl(remoteDataSource: AuthAPIRemoteDataSource())));
+    viewModel = getIt.get<RegisterViewModel>();
+
   }
   @override
   Widget build(BuildContext context) {
@@ -119,7 +120,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                       }else if(state is RegisterSuccess){
                         DialogUtils.hideDialog(context);
-                        DialogUtils.showToast("Registered Successfully", Colors.red);
+                        DialogUtils.showToast("Registered Successfully", Colors.green);
                         Navigator.pushReplacementNamed(context, Routes.signInRoute);
                       }
 

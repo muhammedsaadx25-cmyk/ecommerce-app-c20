@@ -1,9 +1,11 @@
 import 'package:ecommerce_app/core/resources/assets_manager.dart';
 import 'package:ecommerce_app/core/resources/color_manager.dart';
+import 'package:ecommerce_app/core/resources/constants_manager.dart';
 import 'package:ecommerce_app/core/resources/font_manager.dart';
 import 'package:ecommerce_app/core/resources/styles_manager.dart';
 import 'package:ecommerce_app/core/resources/values_manager.dart';
 import 'package:ecommerce_app/core/routes_manager/routes.dart';
+import 'package:ecommerce_app/features/auth/data/local/cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,6 +17,18 @@ class HomeScreenAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      actions: [
+        IconButton(onPressed: (){
+
+          CacheManger.deleteToken();
+
+          RemoteConstant.token = null;
+          Navigator.pushReplacementNamed(context, Routes.signInRoute);
+        }, icon: Icon(Icons.logout)),
+        IconButton(onPressed: (){
+          Navigator.pushReplacementNamed(context, Routes.mainRoute);
+        }, icon: Icon(Icons.back_hand))
+      ],
       surfaceTintColor: Colors.white,
       automaticallyImplyLeading: automaticallyImplyLeading??false,
       title: SvgPicture.asset(

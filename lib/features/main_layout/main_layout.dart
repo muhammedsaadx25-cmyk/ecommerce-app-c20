@@ -27,6 +27,7 @@ class _MainLayoutState extends State<MainLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const HomeScreenAppBar(),
+
       extendBody: false,
       body: tabs[currentIndex],
       bottomNavigationBar: ClipRRect(

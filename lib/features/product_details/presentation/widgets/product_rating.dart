@@ -5,10 +5,19 @@ import 'package:ecommerce_app/core/widget/product_counter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ProductRating extends StatelessWidget {
+class ProductRating extends StatefulWidget {
   final String productBuyers;
   final String productRating;
-  const ProductRating({super.key , required this.productBuyers , required this.productRating});
+  void Function(int) add;
+  void Function(int) remove;
+   ProductRating({super.key , required this.productBuyers , required this.productRating, required this.add, required this.remove});
+
+  @override
+  State<ProductRating> createState() => _ProductRatingState();
+}
+
+class _ProductRatingState extends State<ProductRating> {
+int counter = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +34,7 @@ class ProductRating extends StatelessWidget {
           padding:
           EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
           child: Text(
-            '$productBuyers Sold',
+            '${widget.productBuyers} Sold',
             overflow: TextOverflow.ellipsis,
             style: getMediumStyle(color: ColorManager.primary)
                 .copyWith(fontSize: 18.sp),
@@ -43,14 +52,26 @@ class ProductRating extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            productRating,
+            widget.productRating,
             overflow: TextOverflow.ellipsis,
             style:
             getMediumStyle(color: ColorManager.appBarTitleColor)
                 .copyWith(fontSize: 14.sp),
           ),
         ),
-        ProductCounter(add: (_) {}, remove: (_) {}, productCounter: 1)
+        ProductCounter(add: (_){
+
+          setState(() {
+            counter++;
+            widget.add(counter);
+          });
+        }, remove: (_){
+          setState(() {
+            counter--;
+            widget.remove(counter);
+          });
+
+        }, productCounter: counter)
       ],
     );
   }

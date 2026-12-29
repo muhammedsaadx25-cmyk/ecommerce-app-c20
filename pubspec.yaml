@@ -22,12 +22,19 @@ dependencies:
   dartz: ^0.10.1
   flutter_bloc: ^9.1.1
   fluttertoast: ^9.0.0
+  injectable: 2.7.0
+    # add get_it
+  get_it:
+  flutter_secure_storage: ^10.3.4
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints:
+  injectable_generator:
+    # add build runner if not already added
+  build_runner:
 
 flutter:
   generate: true

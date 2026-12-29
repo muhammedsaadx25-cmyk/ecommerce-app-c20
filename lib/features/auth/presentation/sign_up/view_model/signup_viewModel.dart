@@ -1,8 +1,9 @@
 import 'package:ecommerce_app/features/auth/data/models/register_request.dart';
-import 'package:ecommerce_app/features/auth/domain/entities/user_entity.dart';
+import 'package:ecommerce_app/features/auth/domain/entities/register_entity.dart';
 import 'package:ecommerce_app/features/auth/domain/usecases/register_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:injectable/injectable.dart';
+@injectable
 class RegisterViewModel extends Cubit<RegisterState> {
   RegisterUseCase registerUseCase;
 
@@ -24,7 +25,7 @@ sealed class RegisterState {}
 class RegisterInitial extends RegisterState {}
 
 class RegisterSuccess extends RegisterState {
-  UserEntity user;
+  RegisterEntity user;
 
   RegisterSuccess({required this.user});
 }

@@ -1,4 +1,5 @@
-import 'package:ecommerce_app/features/auth/domain/entities/user_entity.dart';
+import 'package:ecommerce_app/features/auth/domain/entities/register_entity.dart';
+import 'package:flutter/services.dart';
 
 class User {
   User({
@@ -12,8 +13,6 @@ class User {
   String email;
   String role;
 
-UserEntity toUserEntity(){
-  return UserEntity(name: name, email: email, role: role);
-}
+RegisterEntity toRegisterEntity() => RegisterEntity(name: name, email: email, role: role);
 
 }

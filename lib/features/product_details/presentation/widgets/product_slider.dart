@@ -6,7 +6,7 @@ import '../../../../core/resources/color_manager.dart';
 
 class ProductSlider extends StatefulWidget {
   const ProductSlider({super.key, required this.items, required this.initialIndex});
-  final List<Widget> items;
+  final List<String> items;
   final int initialIndex;
 
   @override
@@ -30,7 +30,7 @@ class _ProductSliderState extends State<ProductSlider> {
       children: [
         CarouselSlider(
           controller: _controller,
-          items: widget.items,
+          items: widget.items.map((imagePath)=> Image.network(imagePath)).toList(),
           options: CarouselOptions(
             aspectRatio: 199.w/150.h,
             initialPage: widget.initialIndex,

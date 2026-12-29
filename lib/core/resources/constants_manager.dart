@@ -59,7 +59,11 @@ class AppConstants {
 
 //////https://ecommerce.routemisr.com/api/v1/auth/signup
 abstract class RemoteConstant{
+  static  String? token;
   static const String baseURL = "https://ecommerce.routemisr.com/api/v1/";
   static const String signUpEndPoint = "auth/signup";
   static const String signInEndPoint = "auth/signin";
+  static const String categoriesEndPoint = "categories";
+  static const String productsEndPoint = "products";
+  static const String cartEndPoint = "cart";
 }

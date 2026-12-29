@@ -1,3 +1,6 @@
+import 'package:ecommerce_app/features/auth/domain/entities/login_entity.dart';
+import 'package:ecommerce_app/features/auth/domain/entities/register_entity.dart';
+
 import 'User.dart';
 
 class LoginResponse {
@@ -11,5 +14,7 @@ class LoginResponse {
   User user;
   String token;
 
+
+  LoginEntity toLoginEntity()=>LoginEntity(token:token);
 
 }
